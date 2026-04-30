@@ -1,0 +1,33 @@
+.container {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1; /* Acima do background do body, abaixo de tudo */
+  overflow: hidden;
+  background: transparent;
+}
+
+.char {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  /* Cor forte pra testar visibilidade */
+  color: var(--accent);
+  opacity: 0.4; 
+  user-select: none;
+  white-space: nowrap;
+  animation: move linear infinite;
+  will-change: transform;
+}
+
+@keyframes move {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-20vh) rotate(360deg);
+  }
+}

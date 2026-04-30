@@ -7,26 +7,35 @@
 }
 
 :root {
+  /* Cores Base */
   --bg-primary: #080808;
   --bg-surface: #0f0f0f;
   --bg-surface-2: #161616;
   --text-primary: #ededed;
   --text-secondary: #666666;
   --text-tertiary: #333333;
+  
+  /* Accent e Variantes */
   --accent: #6ee7b7;
+  --accent-rgb: 110, 231, 183; /* Valor RGB do seu #6ee7b7 */
   --accent-dim: rgba(110, 231, 183, 0.08);
   --accent-border: rgba(110, 231, 183, 0.2);
+  
+  /* Bordas e Layout */
   --border: #1f1f1f;
   --border-subtle: #161616;
 
+  /* Fontes */
   --font-display: var(--font-geist);
   --font-body: var(--font-geist);
   --font-mono: var(--font-mono-jetbrains);
 
+  /* Utils */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 20px;
 
+  /* Transições */
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-mid: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
@@ -46,6 +55,37 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Camada 1: Ruído (Noise) para dar textura */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 1;
+  filter: contrast(150%) brightness(100%);
+}
+
+/* Camada 2: Profundidade com Mesh Gradient sutil */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(var(--accent-rgb), 0.05) 0%, transparent 35%),
+    radial-gradient(circle at 100% 100%, rgba(var(--accent-rgb), 0.03) 0%, transparent 35%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Garante que o conteúdo (Navbar, Hero, etc) fique acima do fundo */
+#__next, main, section, nav, footer {
+  position: relative;
+  z-index: 2;
 }
 
 ::selection {
@@ -74,6 +114,7 @@ button {
   font-family: inherit;
 }
 
+/* Scrollbar Customizada Premium */
 ::-webkit-scrollbar {
   width: 4px;
 }
@@ -85,4 +126,9 @@ button {
 ::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 2px;
+  transition: var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
