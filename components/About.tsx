@@ -42,10 +42,6 @@ export default function About() {
             evolução no back-end — regras de negócio, separação de responsabilidades
             e arquitetura de sistemas escaláveis.
           </p>
-          <div className={styles.location}>
-            <span className={styles.locationDot} />
-            Sorocaba, SP — Brasil
-          </div>
         </div>
 
         <div className={styles.right}>

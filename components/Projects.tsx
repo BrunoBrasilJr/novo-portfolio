@@ -6,7 +6,7 @@ const projects = [
     name: 'FitHub',
     subtitle: 'Plataforma de Gestão para Academias',
     stack: ['Next.js App Router', 'TypeScript', 'CSS Modules', 'Full Stack'],
-    status: 'Em desenvolvimento',
+    status: 'Concluído',
     problem:
       'Construir um sistema de gestão real com dois perfis distintos — admin e aluno — que nunca deveriam ver a mesma interface. Cada um com fluxos, permissões e contextos completamente diferentes.',
     decisions: [
@@ -15,8 +15,8 @@ const projects = [
       'Design system próprio construído do zero: tokens de cor, espaçamento e tipografia consistentes',
       'Estrutura modular pensada para escalar sem reescrever — componentes com responsabilidade isolada',
     ],
-    link: null,
-    linkLabel: 'Repositório privado — disponível mediante solicitação',
+    link: 'https://github.com/BrunoBrasilJr/fithub-update',
+    linkLabel: 'Ver repositório',
   },
   {
     number: '02',
@@ -42,12 +42,15 @@ export default function Projects() {
   return (
     <section id="projetos" className={styles.projects}>
       <div className={styles.inner}>
-
         <div className={styles.header}>
           <span className={styles.sectionLabel}>02 — Projetos</span>
+
           <h2 className={styles.heading}>
-            Cases com decisões<br />reais de produto
+            Cases com decisões
+            <br />
+            reais de produto
           </h2>
+
           <p className={styles.subheading}>
             Não listo tecnologias. Mostro o problema, as decisões e o que aprendi construindo.
           </p>
@@ -56,10 +59,16 @@ export default function Projects() {
         <div className={styles.list}>
           {projects.map((project) => (
             <article key={project.number} className={styles.card}>
-
               <div className={styles.cardTop}>
                 <span className={styles.cardNumber}>{project.number}</span>
-                <span className={`${styles.cardStatus} ${project.status === 'Em desenvolvimento' ? styles.statusActive : styles.statusDone}`}>
+
+                <span
+                  className={`${styles.cardStatus} ${
+                    project.status === 'Em desenvolvimento'
+                      ? styles.statusActive
+                      : styles.statusDone
+                  }`}
+                >
                   {project.status}
                 </span>
               </div>
@@ -67,10 +76,16 @@ export default function Projects() {
               <div className={styles.cardBody}>
                 <div className={styles.cardLeft}>
                   <h3 className={styles.cardName}>{project.name}</h3>
-                  <p className={styles.cardSubtitle}>{project.subtitle}</p>
+
+                  <p className={styles.cardSubtitle}>
+                    {project.subtitle}
+                  </p>
+
                   <div className={styles.cardStack}>
                     {project.stack.map((s) => (
-                      <span key={s} className={styles.stackTag}>{s}</span>
+                      <span key={s} className={styles.stackTag}>
+                        {s}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -78,11 +93,15 @@ export default function Projects() {
                 <div className={styles.cardRight}>
                   <div className={styles.problemBlock}>
                     <span className={styles.blockLabel}>Problema</span>
-                    <p className={styles.problemText}>{project.problem}</p>
+
+                    <p className={styles.problemText}>
+                      {project.problem}
+                    </p>
                   </div>
 
                   <div className={styles.decisionsBlock}>
                     <span className={styles.blockLabel}>Decisões</span>
+
                     <ul className={styles.decisionsList}>
                       {project.decisions.map((d, i) => (
                         <li key={i} className={styles.decisionItem}>
@@ -112,11 +131,9 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
-
             </article>
           ))}
         </div>
-
       </div>
     </section>
   )

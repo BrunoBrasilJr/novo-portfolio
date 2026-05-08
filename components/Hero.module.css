@@ -2,10 +2,14 @@
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background-color: var(--bg-primary);
   position: relative;
   overflow: hidden;
   padding: 100px 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(110, 231, 183, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 20%, rgba(110, 231, 183, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 50% at 60% 80%, rgba(110, 231, 183, 0.03) 0%, transparent 50%),
+    var(--bg-primary);
 }
 
 .container {
@@ -32,7 +36,7 @@
 .visible .left { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
 .visible .contentWrapper { opacity: 1; transform: translateY(0); transition-delay: 0.45s; }
 
-/* Top Row - Aumentei a opacidade das bordas e textos */
+/* Top Row */
 .leftTop, .rightTop {
   padding-bottom: 80px;
 }
@@ -42,8 +46,8 @@
   align-items: center;
   gap: 12px;
   padding: 10px 20px;
-  background-color: rgba(255, 255, 255, 0.05); /* Um pouco mais claro */
-  border: 1px solid rgba(255, 255, 255, 0.15); /* Borda mais visível */
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 100px;
 }
 
@@ -51,7 +55,7 @@
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.7); /* Antes estava 0.5, agora 0.7 */
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .availableDot {
@@ -82,7 +86,7 @@
   75%, 100% { transform: scale(3.5); opacity: 0; }
 }
 
-.locationCity { font-size: 11px; font-weight: 500; color: #ffffff; } /* Branco sólido */
+.locationCity { font-size: 11px; font-weight: 500; color: #ffffff; }
 .locationDivider { width: 1px; height: 12px; background: rgba(255, 255, 255, 0.3); }
 .locationCountry { font-size: 11px; color: rgba(255, 255, 255, 0.6); }
 
@@ -94,10 +98,10 @@
 
 .name, .nameAccent {
   background: linear-gradient(
-    to right, 
-    #ffffff 20%, 
-    var(--accent) 40%, 
-    var(--accent) 60%, 
+    to right,
+    #ffffff 20%,
+    var(--accent) 40%,
+    var(--accent) 60%,
     #ffffff 80%
   );
   background-size: 200% auto;
@@ -119,15 +123,15 @@
   to { background-position: 200% center; }
 }
 
-.nameAccent { 
+.nameAccent {
   display: inline-block;
   filter: drop-shadow(0 0 15px var(--accent));
-  -webkit-text-fill-color: transparent; 
+  -webkit-text-fill-color: transparent;
 }
 
 /* Lado Direito */
 .right {
-  border-left: 1px solid rgba(255, 255, 255, 0.1); /* Divisor mais nítido */
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
   padding-left: 80px;
 }
 
@@ -135,6 +139,18 @@
   display: flex;
   flex-direction: column;
   gap: 80px;
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.headerBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .role {
@@ -146,28 +162,109 @@
 
 .roleSub {
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.8); /* Mais visível */
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .bio {
   font-size: 16px;
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.7); /* Antes estava 0.55, agora 0.7 */
+  color: rgba(255, 255, 255, 0.7);
   max-width: 460px;
-  margin-bottom: 48px;
+}
+
+/* CTAs */
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent);
+  color: #080808;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ctaPrimary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(110, 231, 183, 0.3);
+}
+
+.ctaPrimary:hover::before {
+  opacity: 1;
+}
+
+.ctaPrimary:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 10px rgba(110, 231, 183, 0.2);
 }
 
 .ctaSecondary {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: #ffffff;
   font-size: 14px;
-  opacity: 0.7; /* Subi de 0.5 para 0.7 */
-  transition: 0.3s;
+  font-weight: 400;
+  padding: 13px 4px;
+  position: relative;
+  transition: gap 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  opacity: 0.7;
 }
 
-/* Stats - Reforcei as cores aqui */
+.ctaSecondary::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: background 0.3s ease;
+}
+
+.ctaSecondary:hover {
+  opacity: 1;
+  gap: 12px;
+}
+
+.ctaSecondary:hover::after {
+  background: var(--accent);
+}
+
+.ctaSecondaryText {
+  font-size: 14px;
+}
+
+.ctaIcon {
+  font-size: 13px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ctaSecondary:hover .ctaIcon {
+  transform: translate(3px, -3px);
+}
+
+/* Stats */
 .stats {
   display: flex;
   gap: 56px;
@@ -175,17 +272,40 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.statNumber { font-size: 26px; font-weight: 700; color: #ffffff; }
-.statLabel { 
-  font-size: 10px; 
-  text-transform: uppercase; 
-  letter-spacing: 0.1em; 
-  color: rgba(255, 255, 255, 0.65); /* Antes estava 0.45, agora 0.65 */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.statDivider { width: 1px; height: 32px; background: rgba(255, 255, 255, 0.15); align-self: center; }
+.statNumber {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.statLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.statDivider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.15);
+  align-self: center;
+}
 
 @media (max-width: 1100px) {
   .grid { grid-template-columns: 1fr; gap: 60px; }
   .right { border-left: none; padding-left: 0; }
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 80px 0; }
+  .container { padding: 0 24px; }
+  .leftTop, .rightTop { padding-bottom: 48px; }
+  .ctas { flex-direction: column; align-items: flex-start; }
 }
