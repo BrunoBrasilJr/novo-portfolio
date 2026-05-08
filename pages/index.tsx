@@ -6,6 +6,7 @@ import Projects from '@/components/Projects'
 import Education from '@/components/Education'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
+import BackToTop from '@/components/BackToTop'
 import styles from '@/styles/Home.module.css'
 
 export default function Home() {
@@ -38,6 +39,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <BackToTop />
     </>
   )
 }
